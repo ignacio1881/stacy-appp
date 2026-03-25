@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Princesa | Stacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --rosa-f: #ff69b4; --rosa-l: #ffb6c1; --txt: #5d4037; 
+            --bg-card: rgba(255, 255, 255, 0.92); --spot: #1DB954; --call: #ff4757; 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #ffb6c1 0%, #ffd1dc 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; position: relative; color: var(--txt);
+        }
+        #p-box { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .petalo { position: absolute; background: #fff; border-radius: 150% 0 150% 0; opacity: 0.7; animation: caer linear infinite; }
+        @keyframes caer { 0% { top: -10%; transform: rotate(0); } 100% { top: 110%; transform: rotate(360deg) translateX(50px); } }
+
+        .card {
+            background: var(--bg-card); padding: 30px; border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2); backdrop-filter: blur(15px);
+            width: 95%; max-width: 500px; z-index: 10; text-align: center;
+            display: none; flex-direction: column; max-height: 90vh; overflow-y: auto;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+        .active { display: flex; animation: aparecer 0.4s ease; }
+        @keyframes aparecer { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        
+        h1, h2 { font-family: 'Dancing Script', cursive; color: var(--rosa-f); margin-bottom: 15px; }
+        .btn {
+            background: white; border: 2px solid var(--rosa-l); padding: 12px; margin: 8px 0; 
+            border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s; 
+            width: 100%; color: var(--txt); font-family: 'Poppins', sans-serif; box-shadow: 0 4px 0 var(--rosa-l);
+        }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--rosa-l); }
+        .btn-f { background: var(--rosa-f); color: white; border: none; border-radius: 50px; box-shadow: 0 4px 0 #db4c93; }
+        .btn-spot { background: var(--spot); color: white; border: none; border-radius: 50px; }
+        .btn-call { background: var(--call); color: white; border: none; border-radius: 50px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        input { width: 100%; padding: 15px; border-radius: 25px; border: 2px solid #ddd; text-align: center; margin-bottom: 10px; }
+        .grid-juegos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .pista { font-size: 0.8rem; color: #8a6d63; font-style: italic; margin-bottom: 20px; }
+        .game-zone { width: 100%; height: 200px; background: #fff; border-radius: 20px; border: 2px dashed var(--rosa-l); position: relative; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<div id="p-box"></div>
+
+<div id="scr-login" class="card active">
+    <h1>Para mi princesa</h1>
+    <p class="pista">Pista: es mi futura esposa madre de mis hijos</p>
+    <input type="password" id="pass" placeholder="Contraseña">
+    <button class="btn btn-f" onclick="checkPass()">Entrar</button>
+</div>
+
+<div id="scr-menu" class="card">
+    <h1>Hola Stacy ❤️</h1>
+    <button class="btn" onclick="show('scr-nosotros')">📖 Nuestra Historia</button>
+    <button class="btn" onclick="show('scr-juegos')">🎮 Salón de Juegos</button>
+    <button class="btn" onclick="show('scr-dias')">✨ Para tus días</button>
+    <button class="btn" onclick="show('scr-musica')" style="border-color: var(--spot);">🎧 Música para Stacy</button>
+    <button class="btn" onclick="show('scr-contacto')" style="border-color: var(--call);">☎️ Por si me extrañas</button>
+</div>
+
+<div id="scr-nosotros" class="card">
+    <h2>Nuestra Historia</h2>
+    <p id="h-inst">"¿Cómo quieres empezar esta historia?"</p>
+    <div id="h-btns"></div>
+    <div id="h-content" style="display:none; text-align:left;">
+        <p id="h-txt" style="line-height:1.7; font-size: 0.95rem; background: white; padding: 15px; border-radius: 15px; border-left: 5px solid var(--rosa-f); margin-bottom: 15px;"></p>
+        <button class="btn btn-f" onclick="backHist()">Ver otros momentos</button>
+    </div>
+    <button id="btn-hist-menu" class="btn" onclick="show('scr-menu')" style="margin-top:15px; border:none; color:#888;">Volver al Menú</button>
+</div>
+
+<div id="scr-juegos" class="card">
+    <h2>Nuestros Juegos</h2>
+    <div class="grid-juegos">
+        <button class="btn" onclick="show('scr-bunny')">🐰 Cuidar a Mini</button>
+        <button class="btn" onclick="startAmor()">❤️ Atrapa mi Amor</button>
+        <button class="btn" onclick="show('scr-game-click')">🔥 Besos Rápidos</button>
+        <button class="btn" onclick="show('scr-game-flores')">🌸 Flores para Ti</button>
+        <button class="btn" onclick="show('scr-game-destino')">🔮 Nuestro Destino</button>
+        <button class="btn" onclick="startElogio()">💖 Lluvia Elogios</button>
+        <button class="btn" onclick="startAbrazo()">🫂 Abrazo Virtual</button>
+    </div>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver</button>
+</div>
+
+<div id="scr-dias" class="card">
+    <h2>Para tus días</h2>
+    <div id="dias-btns">
+        <button class="btn" onclick="msg('mañana')">☀️ Buenos Días</button>
+        <button class="btn" onclick="msg('tarde')">🌤️ Buenas Tardes</button>
+        <button class="btn" onclick="msg('noche')">🌙 Buenas Noches</button>
+    </div>
+    <div id="msg-box" style="display:none; background:white; padding:20px; border-radius:20px; border-left: 5px solid var(--rosa-f);">
+        <p id="msg-txt" style="font-style:italic; line-height:1.5;"></p>
+        <button class="btn btn-f" onclick="closeMsg()" style="margin-top:15px">Te amo Ignacio ❤️</button>
+    </div>
+    <button class="btn" onclick="show('scr-menu')" style="margin-top:15px">Menú</button>
+</div>
+
+<div id="scr-musica" class="card">
+    <h2>Música para Stacy 🎵</h2>
+    <div id="m-menu" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+    <div id="m-box" style="display:none; background:white; padding:20px; border-radius:20px;">
+        <p id="m-txt" style="margin-bottom:15px; font-weight:600; color:var(--rosa-f);"></p>
+        <button class="btn btn-spot" id="m-link" onclick="window.open(this.dataset.url, '_blank')">🟢 Spotify</button>
+        <button class="btn" onclick="closeMusic()" style="margin-top:10px; border:none;">Volver</button>
+    </div>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Menú</button>
+</div>
+
+<div id="scr-contacto" class="card">
+    <h2>Por si me extrañas ❤️</h2>
+    <p>WhatsApp: +56 9 9910 8912<br>Insta: @672149n</p>
+    <a href="tel:+56999108912" class="btn btn-call" style="margin-top:15px">📞 Llamar ahora</a>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver</button>
+</div>
+
+<div id="scr-game-click" class="card"><h2>🔥 Besos</h2><h3 id="kiss-count" style="font-size:3rem; color:var(--rosa-f);">0</h3><div class="game-zone" style="background:#fff0f5; display:flex; align-items:center; justify-content:center; cursor:pointer;" onclick="addKiss()"><span style="font-size:5rem;">💋</span></div><button class="btn btn-f" onclick="show('scr-juegos')">Salir</button></div>
+<div id="scr-game-flores" class="card"><h2>🌸 Flores</h2><div id="garden" class="game-zone" onclick="plantFlower(event)"></div><button class="btn btn-f" onclick="show('scr-juegos')">Volver</button></div>
+<div id="scr-game-destino" class="card"><h2>🔮 Destino</h2><div onclick="revelarDestino()" style="font-size:6rem; cursor:pointer;">🔮</div><p id="destino-txt" style="margin:20px; font-weight:600; color:var(--rosa-f);"></p><button class="btn btn-f" onclick="show('scr-juegos')">Volver</button></div>
+<div id="scr-game-elogio" class="card"><h2>💖 Elogios</h2><div id="elogio-area" class="game-zone"></div><button class="btn btn-f" onclick="show('scr-juegos')">Cerrar</button></div>
+<div id="scr-game-abrazo" class="card"><h2>🫂 Abrazo</h2><div id="heart-hug" style="font-size:6rem; cursor:pointer;">❤️</div><p id="hug-msg"></p><button class="btn btn-f" onclick="show('scr-juegos')">Volver</button></div>
+<div id="scr-bunny" class="card"><h2>Mini 🐰</h2><div id="bunny" style="font-size:5rem;">🐰</div><button class="btn" onclick="bAction('😋')">🥕</button><button class="btn btn-f" onclick="show('scr-juegos')">Salir</button></div>
+<div id="scr-amor" class="card"><h2>Atrapa ❤️</h2><div id="canvas-amor" class="game-zone"></div><button class="btn btn-f" onclick="stopAmor()">Salir</button></div>
+
+<script>
+    function show(id) { 
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active')); 
+        document.getElementById(id).classList.add('active'); 
+        if(id==='scr-nosotros') renderHist(); 
+        if(id==='scr-musica') renderMusica(); 
+    }
+    function checkPass() { if(document.getElementById('pass').value.toLowerCase()==='stacy') show('scr-menu'); else alert("Contraseña incorrecta."); }
+
+    for(let i=0; i<30; i++){ let p=document.createElement('div'); p.className='petalo'; p.style.left=Math.random()*100+'vw'; p.style.width=p.style.height=Math.random()*15+10+'px'; p.style.animationDuration=Math.random()*3+5+'s'; document.getElementById('p-box').appendChild(p); }
+
+    // HISTORIA COMPLETA (0 AL 10)
+    let hData = {
+        0: ["0. El antes", "Bueno no pense nunca encontrar a alguien para amar, no lo buscaba, pero tampoco me gustaba mi vida, de no saber que hacer, no tener a quien querer, claramente no queria a alguien cualquiera, queria algo que me sacara de la vida falsamente perfecta, por que tener un monton de cosas no importa cuando no tienen un valor."],
+        1: ["1. El encuentro", "Llegaste, llegaste y yo pense que no serías relevante en mi vida, que seguiria en la misma vida que no apreciaba y solo vivía entre amistades y salidas sin más, pero pronto empezará a cambiar ese rumbo."],
+        2: ["2. El comienzo", "Y llego el día en donde enves de solo mirarse con caras que nada que ver entre charlas sin futuro llego una amistad repentina, en la cual poco a poco me di cuenta que no te queria solo para eso, que me importabas mucho más, que tus insultos en juego me llegaban mucho mas que las palabras de cualquier persona, y deje de lado ese orgullo que no me dejo aceptarlo."],
+        3: ["3. Los problemas", "Pero nada es perfecto, antes de poder conversar lo que sentía por tí se me adelantaron 2 personas, que si bien me gustabas no podía hacer sentir mal a gente, siempre preferí ver sonrisas, aunque no sean mías, pero no lo veamos tanto como un error, sino como una pausa :)"],
+        4: ["4. Las soluciones", "Acepte por primera vez que voy primero antes que los demas y despues de tanto pensar decidi decirte cuanto me gustabas, que si bien te lo negaba 1000 veces esas 1000 veces pense en lo que queria y no era posible, pero despues de todo me diste esa oportunidad, te amo."],
+        5: ["5. Los pensamientos", "Sabías como fui y era antes de decirte que me gustabas lo cual te hizo dudar si era realmente así o solo era un juego, haciendote cambiar de a ratos, haciendome pensar que no estabas 100% segura de querer estar conmigo."],
+        6: ["6. Las acciones", "Decidi pasarte mi instagram, que aunque quizas lo hayas visto como un grave error y me hayas querido dejar por eso, a lo largo del tiempo esas semanas en donde fuiste mi unico contacto fue lo mejor del mundo, mucho mas que 100000 mujeres, mas bien que todo el mundo."],
+        7: ["7. El perdón", "Decidiste quedarte por más que se hablara de mi, que no te queria en verdad, que todo era un chiste, que solo eras un rato, y eso jamas lo voy a olvidar."],
+        8: ["8. Las enseñanzas", "Me enseñaste a querer mejorar cada día, ser mejor persona, entenderte cuando sea, no solo cuando me necesites, a adorarte y verte como nunca vere a nadie, como mi hermosa novia que amo con todo mi corazon."],
+        9: ["9. Nosotros", "Bueno no siempre estamos bien, pero tampoco estamos mal, te entiendo, me entiendes, nos estresamos pero siempre que uno necesite del otro está y eso no siempre es así en todos lados, me siento afortunado de tenerte, afortunado que seas mía, afortunado de simplemente conocerte."],
+        10: ["10. El futuro", "Quizas es muy pronto para pensar en el, quizas no, pero lo que si se, es que solo quiero que tú seas mi futuro, para siempre y por siempre, mi niña hermosa, te amo mucho."]
+    };
+
+    function renderHist() {
+        const c = document.getElementById('h-btns'); c.innerHTML = '';
+        Object.keys(hData).forEach(k => {
+            let b = document.createElement('button'); b.className = 'btn'; b.innerText = hData[k][0];
+            b.onclick = () => {
+                document.getElementById('h-txt').innerText = hData[k][1];
+                document.getElementById('h-content').style.display = 'block';
+                document.getElementById('h-inst').style.display = 'none';
+                document.getElementById('btn-hist-menu').style.display = 'none';
+                c.style.display = 'none';
+                delete hData[k]; 
+            };
+            c.appendChild(b);
+        });
+    }
+    function backHist() { document.getElementById('h-content').style.display = 'none'; document.getElementById('h-inst').style.display = 'block'; document.getElementById('h-btns').style.display = 'block'; document.getElementById('btn-hist-menu').style.display = 'block'; renderHist(); }
+
+    // MÚSICA COMPLETA (8 CANCIONES)
+    const sData = { 
+        "Those Eyes":["Para que nunca olvides cómo te miro.","https://open.spotify.com/track/link1"], 
+        "Que Linda":["Porque eres la mujer más hermosa.","https://open.spotify.com/track/link2"], 
+        "Reina Pepiada":["Mi reina favorita siempre.","https://open.spotify.com/track/link3"], 
+        "Mi Cielo":["Eres todo mi mundo entero.","https://open.spotify.com/track/link4"], 
+        "La más hermosa":["Entre todas, tú brillas más.","https://open.spotify.com/track/link5"], 
+        "Mi Fortuna":["Haberte conocido es mi mayor premio.","https://open.spotify.com/track/link6"], 
+        "Eres":["Eres exactamente lo que soñé.","https://open.spotify.com/track/link7"], 
+        "Así te pedí":["Tal cual te buscaba, así llegaste.","https://open.spotify.com/track/link8"] 
+    };
+    function renderMusica() { const m = document.getElementById('m-menu'); m.innerHTML=''; Object.keys(sData).forEach(k=>{ let b=document.createElement('button'); b.className='btn'; b.innerText=k; b.onclick=()=>{ document.getElementById('m-txt').innerText=sData[k][0]; document.getElementById('m-link').dataset.url=sData[k][1]; m.style.display='none'; document.getElementById('m-box').style.display='block'; }; m.appendChild(b); }); }
+    function closeMusic(){ document.getElementById('m-box').style.display='none'; document.getElementById('m-menu').style.display='grid'; }
+
+    // JUEGOS
+    let kCount = 0; function addKiss() { kCount++; document.getElementById('kiss-count').innerText = kCount; if(kCount >= 20) { alert("¡20 besos enviados!"); kCount = 0; document.getElementById('kiss-count').innerText = 0; show('scr-juegos'); } }
+    function plantFlower(e) { const rect = document.getElementById('garden').getBoundingClientRect(); const f = document.createElement('div'); f.innerText = '🌸'; f.style.position = 'absolute'; f.style.left = (e.clientX - rect.left - 10) + 'px'; f.style.top = (e.clientY - rect.top - 10) + 'px'; f.style.fontSize = '1.5rem'; document.getElementById('garden').appendChild(f); }
+    function revelarDestino() { document.getElementById('destino-txt').innerText = ["Boda 💍","Viaje ✈️","Hijos 👶","Casa juntos 🏠","Para siempre ❤️"][Math.floor(Math.random()*5)]; }
+
+    // MENSAJES (MANTENGO LOS 60)
+    const dailyMsgs = {
+        mañana: ["¡Buenos días princesa!","Hoy brillas más que el sol.","Despertar y saber que eres mía es lo mejor.","Buen día, te amo mucho.","Espero que hoy todo te salga bien.","Eres mi primer pensamiento.","Te mando un beso de buenos días.","Arriba mi niña hermosa.","Ojalá despertar a tu lado.","Hoy te amaré más que ayer.","Buenos días, futura esposa.","Eres mi sol.","Acuérdate que estoy orgulloso de ti.","Que tengas un día perfecto.","Despierta, te extraño.","Eres hermosa, ¡buen día!","Mi café sabe mejor pensando en ti.","Buen día mi vida.","Eres lo más lindo de mi mañana.","Te amo mucho Stacy."],
+        tarde: ["¿Cómo va tu tarde mi amor?","Paso a recordarte que te amo.","Te extraño mucho.","Eres mi motivación.","Espero que estés teniendo un gran día.","Ya quiero verte.","Eres lo mejor que me pasó.","Ánimo, tú puedes con todo.","Te mando un abrazo fuerte.","Eres mi persona favorita.","No dejo de pensar en ti.","Buenas tardes, mi reina.","Eres hermosa hoy y siempre.","Gracias por ser mi novia.","Te amo de aquí al cielo.","Mi tarde es mejor si hablo contigo.","Eres mi paz.","Te mando mil besos.","Me haces muy feliz.","Te adoro Stacy."],
+        noche: ["Buenas noches mi vida.","Sueña con nosotros.","Descansa, princesa.","Te cuido en mis sueños.","Eres mi último pensamiento.","Hasta mañana, amor.","Duerme bien, mi niña.","Te amo hasta la luna.","Mañana te amaré más.","Gracias por este día.","Eres el sueño del que no quiero despertar.","Buenas noches, te extraño.","Descansa mi reina.","Eres todo para mí.","Te mando un beso de buenas noches.","Duerme tranquila, mi corazón es tuyo.","Hasta mañana, Stacy hermosa.","Eres mi final feliz.","Te amo con todo mi alma.","Que los ángeles te cuiden."]
+    };
+    function msg(t) { document.getElementById('msg-txt').innerText = dailyMsgs[t][Math.floor(Math.random()*20)]; document.getElementById('dias-btns').style.display = 'none'; document.getElementById('msg-box').style.display = 'block'; }
+    function closeMsg() { document.getElementById('msg-box').style.display = 'none'; document.getElementById('dias-btns').style.display = 'block'; }
+
+    function startAbrazo(){ show('scr-game-abrazo'); const h=document.getElementById('heart-hug'); h.onmousedown=h.ontouchstart=()=>{ h.style.transform='scale(1.5)'; document.getElementById('hug-msg').innerText="Abrazándote fuerte..."; }; h.onmouseup=h.ontouchend=()=>{ h.style.transform='scale(1)'; document.getElementById('hug-msg').innerText="Abrazo enviado ❤️"; }; }
+    function bAction(e){ document.getElementById('bunny').innerText=e; setTimeout(()=>document.getElementById('bunny').innerText='🐰',1000); }
+    let aInt; function startAmor(){ show('scr-amor'); let sc=0; document.getElementById('canvas-amor').innerHTML=''; aInt=setInterval(()=>{ const h=document.createElement('div'); h.innerText="❤️I+S"; h.style.cssText=`position:absolute; left:${Math.random()*80}%; top:0; cursor:pointer; color:red; font-weight:bold;`; document.getElementById('canvas-amor').appendChild(h); let t=0; const it=setInterval(()=>{ t+=2; h.style.top=t+'px'; if(t>200){clearInterval(it); h.remove();} },30); h.onclick=()=>{sc++; h.remove(); if(sc>=5){alert("Eres mi elección perfecta."); stopAmor();}}; },1000); }
+    function stopAmor(){ clearInterval(aInt); show('scr-juegos'); }
+    function startElogio(){ show('scr-game-elogio'); const area=document.getElementById('elogio-area'); area.innerHTML=''; const loop=setInterval(()=>{ if(!document.getElementById('scr-game-elogio').classList.contains('active')) clearInterval(loop); const el=document.createElement('div'); el.innerText=["Bella","Mía","Única","Reina"][Math.floor(Math.random()*4)]; el.style.cssText=`position:absolute; left:${Math.random()*80}%; top:-30px; color:var(--rosa-f); font-weight:bold;`; area.appendChild(el); let t=-30; const fall=setInterval(()=>{ t+=2; el.style.top=t+'px'; if(t>220){clearInterval(fall); el.remove();} },30); },1500); }
+</script>
+</body>
+</html>
